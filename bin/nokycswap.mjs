@@ -30,6 +30,13 @@ async function fetchJson(path, options = {}) {
     },
   });
   const data = await res.json().catch(() => ({}));
+  if (res.status === 429) {
+    const retryAfter = res.headers.get('retry-after');
+    throw new Error(
+      data.error ||
+        `Rate limit reached. Please retry${retryAfter ? ` in ${retryAfter}s` : ' shortly'}.`
+    );
+  }
   if (!res.ok) {
     throw new Error(data.error || `HTTP ${res.status}`);
   }

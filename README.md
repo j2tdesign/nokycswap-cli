@@ -63,6 +63,18 @@ node bin/nokycswap.mjs status sw_a1b2c3d4e5f6
 
 ---
 
+## Fair-Use API Rate Limits (CLI)
+
+To keep live quotes fast and reliable for everyone without requiring API keys or accounts, CLI endpoints enforce per-IP fair-use quotas:
+
+- **`quote`:** up to **15 requests / minute** and **150 requests / hour** per IP (identical quotes are served from a 12-second server micro-cache).
+- **`tokens`:** up to **30 requests / minute** per IP.
+- **`status`:** up to **15 requests / minute** per IP.
+
+If a limit is exceeded, the API responds with HTTP `429` and a `Retry-After` header.
+
+---
+
 ## No-KYC Affiliate Program (Paid in USDC)
 
 Earn **30%** (Standard) or up to **40%** (Partner / Creator Tier for mining pools, community admins, and creators) of platform fees paid directly in **USDC** on Solana, Base, Arbitrum, or Ethereum ($5 minimum payout, zero signup/KYC):
