@@ -1,0 +1,25 @@
+{
+  "name": "nokycswap-cli",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI to check live non-custodial No-KYC cross-chain crypto swap quotes, supported tokens, and order status via nokycswap.app.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://nokycswap.app",
+  "bin": {
+    "nokycswap": "./bin/nokycswap.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "no-kyc",
+    "crypto-swap",
+    "non-custodial",
+    "cross-chain",
+    "bitcoin",
+    "zcash",
+    "solana",
+    "pearl",
+    "privacy"
+  ]
+}
